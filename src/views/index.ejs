@@ -10,37 +10,26 @@
 
       <%- include('includes/messages') %>
 
+      <% if(contatos.length > 0 { %>
       <div class="responsive-table">
         <table class="table my-3">
+          <% contatos.forEach(contatos => { %>
           <tr>
-            <td>teste</td>
-            <td>testando</td>
-            <td>11234567890</td>
-            <td>teste@testando.com</td>
+            <td><%= contato.nome %></td>
+            <td><%= contato.sobrenome %></td>
+            <td><%= contato.telefone %></td>
+            <td><%= contato.email %></td>
+            <td><a href="/contato/index/<%= contato._id %>">Editar</a></td>
+            <td><a href="/contato/delete/<%= contato._id %>">Excluir</a></td>
           </tr>
-          <tr>
-            <td>teste</td>
-            <td>testando</td>
-            <td>11234567890</td>
-            <td>teste@testando.com</td>
-          </tr>
-          <tr>
-            <td>teste</td>
-            <td>testando</td>
-            <td>11234567890</td>
-            <td>teste@testando.com</td>
-          </tr>
-          <tr>
-            <td>teste</td>
-            <td>testando</td>
-            <td>11234567890</td>
-            <td>teste@testando.com</td>
-          </tr>
+          <% }); %>
         </table>
       </div>
-
+      <% } else { %>
+        <p class="text-center lead">Nao existem contatos na sua agenda</p>
+      <% } %>
     </div>
-    
+
     <div class="col-lg-2"></div>
   </div>
 </div>
